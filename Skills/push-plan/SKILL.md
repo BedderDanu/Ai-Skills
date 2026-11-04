@@ -45,6 +45,7 @@ Examples below use git and gh (GitHub). Where the repository's AGENTS.md or tool
    - Any blocked or skipped stages the user accepted in preflight.
    - Every `## Post-Acceptance verification` item still marked pending.
    - If the `## Progress Log` has `### Review round` entries: `review-loop: <N> rounds with <model>[ on <effort>]`, using the model and effort in the round headings.
+   - If the `## Progress Log` has `### Council round: <N>` entries: the `## Council review` table and each member's final per-dimension scores, built from those entries as council-review §5 describes. Never include the target.
 3. With no open PR: `gh pr create --base <default-branch> --head plan/<plan-file-stem> --title "<the plan's # heading>" --body-file <pr-body-file>`. With an open PR: `gh pr edit <n> --body-file <pr-body-file>`. Record the PR number and URL.
 4. Check `gh pr view <n> --json mergeable -q .mergeable`. `UNKNOWN` means GitHub is still computing; check once more, and if it's still `UNKNOWN`, continue (step 4 checks again). `CONFLICTING` means the default branch moved underneath the plan: stop and tell the user. Resolving it (rebase or merge) is their call.
 
@@ -77,7 +78,7 @@ Once CI is green on the current head, or the project has no PR CI, do each item 
    - `git diff --cached --stat` lists nothing but the plan file (or its rename).
    - `gh pr checks <n> --required` lists no required checks. With none, it prints "no required checks reported" and exits 1; that counts as none.
 6. Push. If the commit has no skip token, wait for CI as in step 2. A failure goes to step 2's failure handling; green continues here.
-7. Rebuild `<pr-body-file>` (the plan's new path, the current review-loop count, the pending Post-Acceptance items) and run `gh pr edit <n> --body-file <pr-body-file>`.
+7. Rebuild `<pr-body-file>` (the plan's new path, the current review-loop count, the council table, the pending Post-Acceptance items) and run `gh pr edit <n> --body-file <pr-body-file>`.
 
 Then go to step 4 if merge was requested, otherwise Finish.
 

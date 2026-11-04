@@ -42,7 +42,7 @@ Work through `## Stages` in order under the `plan/<plan-file-stem>` branch. At y
 - Append the stage's entry to `## Progress Log` as each stage lands, not all at the end: `### Stage <N> — <done\|blocked\|skipped>`, then what you did, files touched, verification output, `Deviation:` lines.
 - Commit the stage (including the plan-file log update) with a message on this branch: `Plan: <plan-file-stem> Stage <N>: <Summary of work performed>`
 
-Feel free to engage with T3 Code Delegates, or subagents, for doing more advanced searching if it would seem beneficial. I'd recommend the latest Sonnet or Terra level models for this work.
+Feel free to engage with T3 Code Delegates, or subagents, for doing more advanced searching if it would seem beneficial. I'd recommend the latest Sonnet or Terra level models for research work, and Opus or Sol level models for development work.
 
 ## Phase 2 — Review
 

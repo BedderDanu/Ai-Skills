@@ -4,7 +4,7 @@ description: Pushes an executed plan's branch, opens its pull request, drives CI
 argument-hint: "[plan file] [merge]"
 metadata:
   harness: [codex, claude]
-  requires: "git; gh for a GitHub remote, gt 1.2 or later for a Gitea remote; Python 3"
+  requires: "git; gh for a GitHub remote, gt 2.0 or later for a Gitea remote; Python 3"
 ---
 
 # /push-plan - Publish an Executed Plan
@@ -105,7 +105,7 @@ Then go to step 4 if merge was requested, otherwise Finish.
      - Anything else (`UNSTABLE` with a failing non-required check, `BLOCKED` for another reason): stop and report it.
    - On Gitea, merge when all of these hold: `pr.state` is `open`; `pr.mergeable` is `true`; the last `checks` result counted as green, or the project has no PR CI; `pr.review` is not `changes_requested` or `review_required`. Otherwise stop and report which one failed. When it is `pr.mergeable`, print the command in step 1 item 4.
 2. Write `<merge-body-file>` with the plan title, the plan's current path, and the PR URL, without a skip token. Squash merge at `pr.head_sha` with an explicit message, so the commits' text (including any `[skip ci]`) does not end up in the default branch's commit. The subject is `<pr.title> (#<n>)`.
-3. Run preflight item 2's status command again. Confirm that `pr.state` is `merged`, and record `pr.merge_commit` for the report. If gh reports the PR was added to a merge queue, report it as queued and stop. Rerunning push-plan after it merges does the cleanup.
+3. Run preflight item 2's status command again. Confirm that `pr.state` is `merged`, and record `pr.merge_commit` for the report. If gh or gt reports the PR was added to a merge queue, report it as queued and stop. Rerunning push-plan after it merges does the cleanup.
 
 ## 5. Local System Cleanup (After a Confirmed Merge Only)
 
@@ -141,4 +141,4 @@ Add `-R <repo>` to every gh command and `--remote <remote>` to every gt command,
 | Read a run's failed log | `gh run view <run-id> --log-failed` | `gt run logs <run-id> --failed` |
 | Rerun a run's failed jobs | `gh run rerun <run-id> --failed` | `gt run rerun <run-id> --failed` |
 | Read a run's attempt | `gh run view <run-id> --json attempt` | `gt run view <run-id> --json attempt` |
-| Squash merge | `gh pr merge <n> --squash --match-head-commit <pr.head_sha> --subject "<pr.title> (#<n>)" --body-file <merge-body-file>` | `gt pr merge <n> --squash --match-head-commit <pr.head_sha> --title "<pr.title> (#<n>)" --message-file <merge-body-file>` |
+| Squash merge | `gh pr merge <n> --squash --match-head-commit <pr.head_sha> --subject "<pr.title> (#<n>)" --body-file <merge-body-file>` | `gt pr merge <n> --squash --match-head-commit <pr.head_sha> --subject "<pr.title> (#<n>)" --body-file <merge-body-file> --yes` |
